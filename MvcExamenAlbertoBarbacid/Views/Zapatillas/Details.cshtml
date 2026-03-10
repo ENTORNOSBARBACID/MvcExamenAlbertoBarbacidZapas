@@ -1,0 +1,23 @@
+﻿@model Zapatilla;
+@section Scripts{
+    <script>
+        function loadImagen(posicion){
+            console.log("Hola")
+            $("#contenedorImagenes").load("/Zapatillas/_DetailsImagenesZapatillas?idProducto="+@Model.IdProducto+"&posicion="+posicion)
+        } 
+            $(document).ready(function (){
+                loadImagen(1);
+            })
+    </script>
+}
+<ul class="list-group">
+
+    <li class="list-group-item">@Model.IdProducto</li>
+    <li class="list-group-item">@Model.Nombre</li>
+    <li class="list-group-item">@Model.Precio $</li>
+    <li class="list-group-item">@Model.Descripcion</h2>
+
+</ul>
+<div id="contenedorImagenes">
+
+</div>

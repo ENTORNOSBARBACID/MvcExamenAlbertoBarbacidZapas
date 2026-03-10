@@ -1,0 +1,29 @@
+﻿@model ImagenZapatilla
+
+@{
+    int posicion = 0;
+    int numregistros = 0;
+    int idProducto = 0;
+
+    if(ViewData["REGISTROS"]!= null)
+    {
+        posicion = (int)ViewData["POSICION"];
+        idProducto = (int)ViewData["IDPRODUCTO"];
+        numregistros = (int)ViewData["REGISTROS"];
+    }
+}
+
+    <button class="btn btn-warning" onclick="loadImagen(1)">
+        Primero</button>
+    <button class="btn btn-warning" onclick="loadImagen(@(posicion - 1))">
+    Anterior
+</button>
+    <button class="btn btn-warning" onclick="loadImagen(@(posicion + 1))" >
+    Siguiente
+</button>
+    <button class="btn btn-warning" onclick="loadImagen(@numregistros)" >
+    Ultimo
+</button>
+<br />
+
+<img src="@Model.Imagen" style="width:250px; height:300px" />
